@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-rgb="on"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Word Online for iPad — Full PC Keyboard Edition</title>
+    <!-- Google Fonts: Inter, JetBrains Mono, Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Roboto:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        /* =====================================================================
+           1. DESIGN TOKENS & THEME SYSTEM (FLUENT STUDIO LIGHT & MIDNIGHT CYBER)
+           ===================================================================== */
+        :root {
+            --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --font-doc: 'Times New Roman', Georgia, serif;
+
+            /* Light Theme: Fluent Studio Light */
+            --bg-canvas: radial-gradient(circle at 12% 10%, #e0f2fe 0%, #f8fafc 42%, #eef2ff 78%, #f3e8ff 100%);
+            --glass-header: rgba(255, 255, 255, 0.78);
+            --glass-ribbon: rgba(255, 255, 255, 0.68);
+            --glass-border: rgba(148, 163, 184, 0.28);
+            --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.06);
+
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+
+            --accent: #185abd;
+            --accent-hover: #104696;
+            --accent-soft: rgba(24, 90, 189, 0.12);
+            --accent-glow: rgba(24, 90, 189, 0.35);
+
+            /* A4 Paper & Ruler */
+            --paper-bg: #ffffff;
+            --paper-text: #0f172a;
+            --paper-shadow: 0 20px 50px rgba(15, 23, 42, 0.10), 0 4px 14px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(148, 163, 184, 0.22);
+            --ruler-bg: rgba(255, 255, 255, 0.92);
+            --ruler-tick: #94a3b8;
+
+            /* Mechanical Keyboard 3D Keycaps (PBT Two-Tone White & Cobalt) */
+            --kb-frame-bg: linear-gradient(180deg, rgba(226, 232, 240, 0.92) 0%, rgba(203, 213, 225, 0.96) 100%);
+            --kb-frame-border: rgba(148, 163, 184, 0.5);
+            --key-bg: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            --key-border: #cbd5e1;
+            --key-ledge: #94a3b8;
+            --key-text: #1e293b;
+            --key-subtext: #64748b;
+
+            --key-mod-bg: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+            --key-mod-border: #94a3b8;
+            --key-mod-ledge: #64748b;
+            --key-mod-text: #0f172a;
+
+            --key-accent-bg: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+            --key-accent-border: #1e40af;
+            --key-accent-ledge: #172554;
+            --key-accent-text: #ffffff;
+
+            --key-esc-bg: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+            --key-esc-border: #be123c;
+            --key-esc-ledge: #881337;
+            --key-esc-text: #ffffff;
+        }
+
+        html[data-theme="dark"] {
+            /* Dark Theme: Midnight Cyber Studio */
+            --bg-canvas: radial-gradient(circle at 18% 12%, #0f172a 0%, #090d16 48%, #111827 80%, #1e1b4b 100%);
+            --glass-header: rgba(15, 23, 42, 0.78);
+            --glass-ribbon: rgba(15, 23, 42, 0.65);
+            --glass-border: rgba(99, 102, 241, 0.24);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --accent-soft: rgba(56, 189, 248, 0.16);
+            --accent-glow: rgba(56, 189, 248, 0.45);
+
+            /* A4 Paper (Dark Eye-Care Mode default in Dark Theme, toggleable to White Paper) */
+            --paper-bg: #131b2e;
+            --paper-text: #e2e8f0;
+            --paper-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(99, 102, 241, 0.25);
+            --ruler-bg: rgba(19, 27, 46, 0.92);
+            --ruler-tick: #475569;
+
+            /* CNC Aluminum Dark Keyboard Chassis */
+            --kb-frame-bg: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(9, 13, 22, 0.98) 100%);
+            --kb-frame-border: rgba(56, 189, 248, 0.35);
+            --key-bg: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            --key-border: #334155;
+            --key-ledge: #020617;
+            --key-text: #f8fafc;
+            --key-subtext: #94a3b8;
+
+            --key-mod-bg: linear-gradient(180deg, #273549 0%, #172033 100%);
+            --key-mod-border: #3b4c66;
+            --key-mod-ledge: #060b14;
+            --key-mod-text: #cbd5e1;
+
+            --key-accent-bg: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+            --key-accent-border: #38bdf8;
+            --key-accent-ledge: #082f49;
+            --key-accent-text: #ffffff;
+
+            --key-esc-bg: linear-gradient(180deg, #e11d48 0%, #be123c 100%);
+            --key-esc-border: #fb7185;
+            --key-esc-ledge: #4c0519;
+            --key-esc-text: #ffffff;
+        }
+
+        html[data-theme="dark"][data-paper="light"] {
+            --paper-bg: #ffffff;
+            --paper-text: #0f172a;
+            --ruler-bg: rgba(255, 255, 255, 0.94);
+            --ruler-tick: #94a3b8;
+        }
+
+        /* =====================================================================
+           2. RESET & BASE LAYOUT
+           ===================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        body {
+            font-family: var(--font-ui);
+            background: var(--bg-canvas);
+            color: var(--text-primary);
+            height: 100dvh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.35s ease, color 0.25s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.38); border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.6); }
+
+        /* =====================================================================
+           3. GLASSMORPHISM HEADER & LIVE KEYPRESS HUD
+           ===================================================================== */
+        .app-header {
+            background: var(--glass-header);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            z-index: 40;
+            flex-shrink: 0;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        /* 3D Gradient Word Logo */
+        .word-logo-3d {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 55%, #1e3a8a 100%);
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 17px;
+            letter-spacing: -0.5px;
+            flex-shrink: 0;
+            position: relative;
+        }
+        .word-logo-3d::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            pointer-events: none;
+        }
+
+        .brand-titles {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+        }
+        .brand-title-main {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+        .brand-title-sub {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        /* Document Title Input Pill */
+        .doc-title-box {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--accent-soft);
+            border: 1px solid var(--glass-border);
+            border-radius: 9px;
+            padding: 4px 10px;
+            transition: all 0.2s ease;
+            min-width: 0;
+        }
+        .doc-title-box:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+            background: var(--paper-bg);
+        }
+        .doc-title-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-family: var(--font-ui);
+            font-size: 12.5px;
+            font-weight: 600;
+            width: 165px;
+        }
+        .autosave-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.12);
+            padding: 2px 7px;
+            border-radius: 99px;
+            white-space: nowrap;
+        }
+        .autosave-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+
+        /* Live Keypress HUD Pill */
+        .keypress-hud {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--glass-ribbon);
+            border: 1px solid var(--glass-border);
+            border-radius: 99px;
+            padding: 4px 12px;
+            font-size: 11px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        .hud-pulse {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
+        }
+        .hud-keycap {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 11px;
+            color: var(--accent);
+            background: var(--accent-soft);
+            border: 1px solid var(--glass-border);
+            padding: 1px 7px;
+            border-radius: 5px;
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .hud-keycap.bounce {
+            transform: scale(1.18);
+        }
+        .hud-code {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            color: var(--text-muted);
+        }
+
+        /* Header Action Buttons */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .ui-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-family: var(--font-ui);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-ribbon);
+            color: var(--text-primary);
+            transition: all 0.15s ease;
+            user-select: none;
+            white-space: nowrap;
+        }
+        .ui-btn:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--accent);
+            transform: translateY(-1px);
+        }
+        .ui-btn:active {
+            transform: translateY(0);
+        }
+
+        .ui-btn-primary {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.3);
+        }
+        .ui-btn-primary:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .ui-btn-accent {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
+        }
+        .ui-btn-accent:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            color: #ffffff;
+        }
+
+        .switch-select {
+            background: var(--glass-ribbon);
+            color: var(--text-primary);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 5px 8px;
+            font-family: var(--font-ui);
+            font-size: 11px;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* =====================================================================
+           4. FLUENT RIBBON TABS & TOOLBAR
+           ===================================================================== */
+        .ribbon-wrapper {
+            background: var(--glass-ribbon);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 35;
+            flex-shrink: 0;
+        }
+
+        .ribbon-tabs-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 14px 0 14px;
+            border-bottom: 1px solid var(--glass-border);
+            overflow-x: auto;
+        }
+
+        .ribbon-tabs {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .ribbon-tab {
+            padding: 6px 13px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            border-radius: 7px 7px 0 0;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .ribbon-tab:hover {
+            color: var(--text-primary);
+            background: var(--accent-soft);
+        }
+        .ribbon-tab.active {
+            color: var(--accent);
+            font-weight: 700;
+            border-bottom-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .ribbon-panel {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            overflow-x: auto;
+            min-height: 44px;
+        }
+        .ribbon-panel.active {
+            display: flex;
+        }
+
+        .tool-group {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            padding-right: 8px;
+            border-right: 1px solid var(--glass-border);
+            flex-shrink: 0;
+        }
+        .tool-group:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+
+        .tool-btn {
+            min-width: 28px;
+            height: 28px;
+            padding: 0 7px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            position: relative;
+        }
+        .tool-btn:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        .tool-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            box-shadow: 0 2px 6px var(--accent-glow);
+        }
+
+        .tool-select {
+            height: 28px;
+            padding: 0 8px;
+            border-radius: 6px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-header);
+            color: var(--text-primary);
+            font-family: var(--font-ui);
+            font-size: 11.5px;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+        }
+        .tool-select:focus {
+            border-color: var(--accent);
+        }
+
+        /* Interactive Table Grid Selector Popover */
+        .table-picker-wrap {
+            position: relative;
+        }
+        .table-grid-popover {
+            display: none;
+            position: absolute;
+            top: 34px;
+            left: 0;
+            background: var(--glass-header);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+            z-index: 60;
+            width: 176px;
+        }
+        .table-grid-popover.open {
+            display: block;
+        }
+        .table-grid-cells {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 4px;
+            margin-top: 6px;
+        }
+        .grid-cell {
+            width: 21px;
+            height: 21px;
+            border-radius: 4px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-ribbon);
+            cursor: pointer;
+            transition: all 0.08s ease;
+        }
+        .grid-cell.hovered {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: scale(1.08);
+        }
+
+        /* =====================================================================
+           5. WORKSPACE, RULER & A4 PAGE
+           ===================================================================== */
+        .workspace-area {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: auto;
+            padding: 14px 16px 28px 16px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .paper-scaler {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-origin: top center;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+            width: 100%;
+            max-width: 816px;
+        }
+
+        /* Crisp cm Ruler */
+        .doc-ruler {
+            width: 100%;
+            height: 24px;
+            background: var(--ruler-bg);
+            border: 1px solid var(--glass-border);
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 0 64px;
+            font-family: var(--font-mono);
+            font-size: 9px;
+            color: var(--text-muted);
+            user-select: none;
+            background-image: repeating-linear-gradient(
+                to right,
+                transparent 0px,
+                transparent 11px,
+                var(--ruler-tick) 12px
+            );
+            background-size: 100% 6px;
+            background-repeat: no-repeat;
+            background-position: bottom;
+        }
+
+        /* A4 Document Canvas */
+        .a4-document {
+            width: 100%;
+            min-height: 1020px;
+            background: var(--paper-bg);
+            color: var(--paper-text);
+            box-shadow: var(--paper-shadow);
+            border-radius: 0 0 8px 8px;
+            padding: 54px 64px;
+            outline: none;
+            font-family: var(--font-doc);
+            font-size: 16px;
+            line-height: 1.65;
+            transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .a4-document h1 { font-size: 22pt; font-weight: 700; margin-bottom: 10px; color: var(--accent); }
+        .a4-document h2 { font-size: 16pt; font-weight: 700; margin: 14px 0 8px 0; }
+        .a4-document p { margin-bottom: 10px; }
+        .a4-document ul, .a4-document ol { margin: 8px 0 12px 26px; }
+        .a4-document li { margin-bottom: 5px; }
+        .a4-document code {
+            font-family: var(--font-mono);
+            font-size: 0.88em;
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 2px 6px;
+            border-radius: 5px;
+        }
+        .a4-document pre.code-block {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            background: #0f172a;
+            color: #38bdf8;
+            padding: 14px 16px;
+            border-radius: 8px;
+            border-left: 4px solid #38bdf8;
+            margin: 12px 0;
+            overflow-x: auto;
+        }
+        .a4-document table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+        }
+        .a4-document td, .a4-document th {
+            border: 1px solid rgba(148, 163, 184, 0.55);
+            padding: 8px 11px;
+            min-width: 45px;
+        }
+        .a4-document th {
+            background: var(--accent-soft);
+            font-weight: 700;
+        }
+        .a4-document img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        /* Drag & Drop JSON Frosted Overlay */
+        .drop-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 90;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .drop-overlay.active {
+            display: flex;
+        }
+        .drop-card {
+            background: var(--glass-header);
+            border: 2px dashed var(--accent);
+            border-radius: 20px;
+            padding: 40px 56px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+            animation: popIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* =====================================================================
+           6. 3D FULL-SIZE 104-KEY MECHANICAL KEYBOARD (WITH RGB UNDERGLOW)
+           ===================================================================== */
+        .keyboard-dock {
+            background: var(--kb-frame-bg);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-top: 1px solid var(--kb-frame-border);
+            padding: 8px 10px 10px 10px;
+            flex-shrink: 0;
+            z-index: 38;
+            position: relative;
+            overflow-x: auto;
+            transition: all 0.25s ease;
+        }
+
+        /* RGB Underglow Strip in Dark Mode */
+        html[data-theme="dark"][data-rgb="on"] .keyboard-dock::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #e879f9, #f43f5e, #34d399, #38bdf8);
+            background-size: 300% 100%;
+            animation: rgbFlow 6s linear infinite;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+        }
+
+        @keyframes rgbFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        .keyboard-dock.collapsed {
+            display: none;
+        }
+
+        .kb-container {
+            min-width: 1000px;
+            max-width: 1320px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .kb-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .kb-leds {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(0, 0, 0, 0.14);
+            padding: 3px 12px;
+            border-radius: 99px;
+            border: 1px solid var(--glass-border);
+        }
+        .led-unit {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: var(--font-mono);
+            font-size: 9.5px;
+            font-weight: 700;
+        }
+        .led-bulb {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(148, 163, 184, 0.35);
+            transition: all 0.2s ease;
+        }
+        .led-bulb.on {
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981, 0 0 2px #ffffff;
+        }
+
+        /* 3-Block 104-Key Layout Grid */
+        .kb-blocks-grid {
+            display: grid;
+            grid-template-columns: 15.2fr 3.05fr 4.1fr;
+            gap: 10px;
+        }
+
+        .kb-block {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .kb-row {
+            display: grid;
+            gap: 4px;
+        }
+
+        /* 3D PBT Keycap Profile */
+        .keycap {
+            height: 32px;
+            border-radius: 6px;
+            background: var(--key-bg);
+            border: 1px solid var(--key-border);
+            box-shadow: 0 3px 0 var(--key-ledge), 0 4px 6px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            color: var(--key-text);
+            font-family: var(--font-ui);
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.05;
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            transition: transform 0.04s ease, box-shadow 0.04s ease, background 0.08s ease;
+            padding: 1px 2px;
+        }
+
+        .keycap .sub {
+            font-size: 8.5px;
+            font-weight: 500;
+            color: var(--key-subtext);
+        }
+
+        .keycap:hover {
+            filter: brightness(1.04);
+        }
+
+        /* Physical & Virtual Keypress Collapse + Glow */
+        .keycap:active,
+        .keycap.pressed {
+            transform: translateY(3px);
+            box-shadow: 0 0 0 var(--key-ledge), 0 0 12px var(--accent-glow) !important;
+            background: var(--key-accent-bg) !important;
+            border-color: var(--key-accent-border) !important;
+            color: #ffffff !important;
+        }
+        .keycap:active .sub,
+        .keycap.pressed .sub {
+            color: rgba(255, 255, 255, 0.85) !important;
+        }
+
+        /* Modifier Keys */
+        .keycap.mod {
+            background: var(--key-mod-bg);
+            border-color: var(--key-mod-border);
+            box-shadow: 0 3px 0 var(--key-mod-ledge), 0 4px 6px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            color: var(--key-mod-text);
+            font-size: 10px;
+        }
+
+        /* Accent Keys (Enter, Win) */
+        .keycap.accent {
+            background: var(--key-accent-bg);
+            border-color: var(--key-accent-border);
+            box-shadow: 0 3px 0 var(--key-accent-ledge), 0 4px 8px rgba(37, 99, 235, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            color: var(--key-accent-text);
+        }
+
+        /* Escape Key */
+        .keycap.esc {
+            background: var(--key-esc-bg);
+            border-color: var(--key-esc-border);
+            box-shadow: 0 3px 0 var(--key-esc-ledge), 0 4px 8px rgba(225, 29, 72, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            color: var(--key-esc-text);
+        }
+
+        /* Sticky Active State (Ctrl / Shift / Alt / Caps / Num) */
+        .keycap.sticky-active {
+            background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%) !important;
+            border-color: #fbbf24 !important;
+            box-shadow: 0 2px 0 #92400e, 0 0 12px rgba(245, 158, 11, 0.65) !important;
+            color: #ffffff !important;
+            transform: translateY(1px);
+        }
+
+        /* =====================================================================
+           7. STATUS BAR & MODALS & TOASTS
+           ===================================================================== */
+        .status-bar {
+            background: var(--glass-header);
+            backdrop-filter: blur(18px);
+            border-top: 1px solid var(--glass-border);
+            padding: 5px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .status-left, .status-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .zoom-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .zoom-slider {
+            width: 84px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 80;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-backdrop.open {
+            display: flex;
+        }
+        .modal-card {
+            background: var(--glass-header);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 680px;
+            max-height: 85dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: popIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.94); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .modal-body {
+            padding: 16px 18px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        .modal-footer {
+            padding: 12px 18px;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        /* JSON Code Editor Box with Syntax Highlighting */
+        .json-code-view {
+            background: #090d16;
+            color: #e2e8f0;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.55;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .json-key { color: #38bdf8; }
+        .json-str { color: #34d399; }
+        .json-num { color: #fbbf24; }
+        .json-bool { color: #f472b6; }
+
+        /* Toast Notification */
+        .toast-stack {
+            position: fixed;
+            top: 56px;
+            right: 16px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+        .toast-pill {
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(12px);
+            color: #f8fafc;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: 12px;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: slideToast 0.22s ease-out;
+        }
+        @keyframes slideToast {
+            from { opacity: 0; transform: translateX(18px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 960px) {
+            .keypress-hud, .brand-titles { display: none; }
+            .doc-title-input { width: 120px; }
+        }
+        @media (max-width: 640px) {
+            .a4-document { padding: 28px 20px; min-height: 640px; }
+            .doc-ruler { padding: 0 20px; }
+            .hide-sm { display: none !important; }
+        }
+        @media print {
+            .app-header, .ribbon-wrapper, .keyboard-dock, .status-bar, .doc-ruler { display: none !important; }
+            body { background: #ffffff !important; height: auto; overflow: visible; }
+            .workspace-area { padding: 0; overflow: visible; }
+            .a4-document { box-shadow: none !important; background: #ffffff !important; color: #000000 !important; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hidden File Inputs -->
+    <input type="file" id="jsonFilePicker" accept=".json,application/json" style="display:none" onchange="handleJsonUpload(event)">
+    <input type="file" id="imageFilePicker" accept="image/*" style="display:none" onchange="handleImageUpload(event)">
+
+    <!-- =====================================================================
+         1. GLASSMORPHISM HEADER + LIVE KEYPRESS HUD
+         ===================================================================== -->
+    <header class="app-header">
+        <div class="brand-group">
+            <div class="word-logo-3d" title="Word Online for iPad">W</div>
+            <div class="brand-titles">
+                <span class="brand-title-main">Word Online for iPad</span>
+                <span class="brand-title-sub">Full PC Keyboard Edition</span>
+            </div>
+
+            <div class="doc-title-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--accent);flex-shrink:0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                <input id="docTitleInput" class="doc-title-input" type="text" value="Tai_Lieu_Word_iPad_Pro" aria-label="Tên tài liệu">
+                <span id="autoSaveBadge" class="autosave-badge">
+                    <span class="autosave-dot"></span>
+                    <span id="autoSaveText">Saving...</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Live Keypress HUD Pill -->
+        <div class="keypress-hud" title="Hiển thị phím đang nhấn theo thời gian thực">
+            <span class="hud-pulse"></span>
+            <span style="color:var(--text-muted);font-weight:600">Key:</span>
+            <span id="hudKeyLabel" class="hud-keycap bounce">Process</span>
+            <span id="hudCodeLabel" class="hud-code">event.code: Backspace</span>
+        </div>
+
+        <!-- Theme, Mechanical Sound, JSON & Keyboard Controls -->
+        <div class="header-actions">
+            <!-- Mechanical Switch Sound Selector -->
+            <select id="switchSoundSelect" class="switch-select hide-sm" title="Âm thanh Switch bàn phím cơ">
+                <option value="blue">🔊 Blue Switch</option>
+                <option value="brown">🔉 Brown Tactile</option>
+                <option value="silent">🔇 Silent Red</option>
+            </select>
+
+            <!-- Theme Switcher (Fluent Studio Light / Midnight Cyber Studio) -->
+            <button id="themeToggleBtn" class="ui-btn" onclick="toggleTheme()" title="Chuyển đổi giao diện Light / Dark">
+                <span id="themeIcon">🌙</span>
+                <span id="themeLabel" class="hide-sm">Cyber Dark</span>
+            </button>
+
+            <!-- Open JSON -->
+            <button class="ui-btn" onclick="document.getElementById('jsonFilePicker').click()" title="Mở tệp tài liệu .json">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                <span class="hide-sm">Mở .JSON</span>
+            </button>
+
+            <!-- Save JSON -->
+            <button class="ui-btn ui-btn-primary" onclick="downloadJsonFile()" title="Lưu thành tệp .json (Ctrl+S)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                <span>Lưu .JSON</span>
+            </button>
+
+            <!-- Inspect JSON Modal -->
+            <button class="ui-btn" onclick="openJsonInspector()" title="Xem cấu trúc dữ liệu JSON">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            </button>
+
+            <!-- Toggle 104-Key Mechanical Keyboard -->
+            <button id="kbToggleBtn" class="ui-btn ui-btn-accent" onclick="toggleKeyboardDock()" title="Ẩn / Hiện bàn phím cơ PC 104 phím">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"></path></svg>
+                <span class="hide-sm">PC 104</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. FLUENT RIBBON TABS & TOOLBAR
+         ===================================================================== -->
+    <div class="ribbon-wrapper">
+        <div class="ribbon-tabs-bar">
+            <div class="ribbon-tabs">
+                <button class="ribbon-tab" data-tab="home" onclick="switchTab('home')">Trang đầu (Home)</button>
+                <button class="ribbon-tab" data-tab="insert" onclick="switchTab('insert')">Chèn (Insert)</button>
+                <button class="ribbon-tab" data-tab="layout" onclick="switchTab('layout')">Bố cục &amp; Giao diện (Layout)</button>
+                <button class="ribbon-tab active" data-tab="shortcuts" onclick="switchTab('shortcuts')">Phím tắt PC (Shortcuts)</button>
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);padding-bottom:4px" class="hide-sm">
+                Kéo &amp; thả tệp <b>.json</b> vào trang giấy để mở nhanh
+            </div>
+        </div>
+
+        <!-- TAB 1: HOME -->
+        <div id="panel-home" class="ribbon-panel">
+            <div class="tool-group">
+                <button class="tool-btn" onclick="runCmd('undo')" title="Hoàn tác (Ctrl+Z)">↶</button>
+                <button class="tool-btn" onclick="runCmd('redo')" title="Làm lại (Ctrl+Y)">↷</button>
+                <button class="tool-btn" onclick="createNewDoc()" title="Tạo văn bản mới">📄 Mới</button>
+            </div>
+
+            <div class="tool-group">
+                <select id="fontFamilySelect" class="tool-select" onchange="runCmd('fontName', this.value)" title="Phông chữ">
+                    <option value="Times New Roman" selected="">Times New Roman</option>
+                    <option value="Inter">Inter</option>
+                    <option value="Georgia">Georgia</option>
+                    <option value="Roboto">Roboto</option>
+                    <option value="JetBrains Mono">JetBrains Mono</option>
+                </select>
+                <select id="fontSizeSelect" class="tool-select" onchange="runCmd('fontSize', this.value)" title="Cỡ chữ">
+                    <option value="2">10 pt</option>
+                    <option value="3" selected="">12 pt</option>
+                    <option value="4">14 pt</option>
+                    <option value="5">18 pt</option>
+                    <option value="6">24 pt</option>
+                    <option value="7">36 pt</option>
+                </select>
+            </div>
+
+            <div class="tool-group">
+                <button id="cmd-bold" class="tool-btn" onclick="runCmd('bold')" title="In đậm (Ctrl+B)"><b>B</b></button>
+                <button id="cmd-italic" class="tool-btn" onclick="runCmd('italic')" title="In nghiêng (Ctrl+I)"><i>I</i></button>
+                <button id="cmd-underline" class="tool-btn" onclick="runCmd('underline')" title="Gạch chân (Ctrl+U)"><u>U</u></button>
+                <button id="cmd-strikeThrough" class="tool-btn" onclick="runCmd('strikeThrough')" title="Gạch ngang"><s>S</s></button>
+
+                <label class="tool-btn" title="Màu chữ" style="cursor:pointer">
+                    <span style="border-bottom:2.5px solid #ef4444;line-height:1">A</span>
+                    <input type="color" value="#185abd" onchange="runCmd('foreColor', this.value)" style="opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer">
+                </label>
+                <label class="tool-btn" title="Màu tô sáng (Highlight)" style="cursor:pointer">
+                    <span>🖍️</span>
+                    <input type="color" value="#fef08a" onchange="runCmd('hiliteColor', this.value)" style="opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer">
+                </label>
+            </div>
+
+            <div class="tool-group">
+                <button class="tool-btn" onclick="runCmd('justifyLeft')" title="Căn trái (Ctrl+L)">⫷</button>
+                <button class="tool-btn" onclick="runCmd('justifyCenter')" title="Căn giữa (Ctrl+E)">☰</button>
+                <button class="tool-btn" onclick="runCmd('justifyRight')" title="Căn phải (Ctrl+R)">⫸</button>
+                <button class="tool-btn" onclick="runCmd('justifyFull')" title="Căn đều (Ctrl+J)">☷</button>
+            </div>
+
+            <div class="tool-group">
+                <button class="tool-btn" onclick="runCmd('insertUnorderedList')" title="Danh sách chấm">• List</button>
+                <button class="tool-btn" onclick="runCmd('insertOrderedList')" title="Danh sách số">1. List</button>
+                <button class="tool-btn" onclick="runCmd('outdent')" title="Giảm thụt lề (Shift+Tab)">⇤</button>
+                <button class="tool-btn" onclick="runCmd('indent')" title="Tăng thụt lề (Tab)">⇥</button>
+            </div>
+
+            <div class="tool-group">
+                <button class="tool-btn" onclick="runCmd('formatBlock', 'P')">Normal</button>
+                <button class="tool-btn" onclick="runCmd('formatBlock', 'H1')" style="color:var(--accent)">H1</button>
+                <button class="tool-btn" onclick="runCmd('formatBlock', 'H2')">H2</button>
+                <button class="tool-btn" onclick="runCmd('removeFormat')" title="Xóa định dạng">🧹</button>
+            </div>
+        </div>
+
+        <!-- TAB 2: INSERT -->
+        <div id="panel-insert" class="ribbon-panel">
+            <div class="tool-group table-picker-wrap">
+                <button class="tool-btn" onclick="toggleTablePicker()" title="Chọn kích thước bảng">
+                    ⊞ Chèn Bảng ▾
+                </button>
+                <div id="tableGridPopover" class="table-grid-popover">
+                    <div id="tableGridLabel" style="font-size:11px;font-weight:700;color:var(--accent)">Bảng 3 × 3</div>
+                    <div id="tableGridCells" class="table-grid-cells"><div class="grid-cell" data-r="1" data-c="1"></div><div class="grid-cell" data-r="1" data-c="2"></div><div class="grid-cell" data-r="1" data-c="3"></div><div class="grid-cell" data-r="1" data-c="4"></div><div class="grid-cell" data-r="1" data-c="5"></div><div class="grid-cell" data-r="1" data-c="6"></div><div class="grid-cell" data-r="2" data-c="1"></div><div class="grid-cell" data-r="2" data-c="2"></div><div class="grid-cell" data-r="2" data-c="3"></div><div class="grid-cell" data-r="2" data-c="4"></div><div class="grid-cell" data-r="2" data-c="5"></div><div class="grid-cell" data-r="2" data-c="6"></div><div class="grid-cell" data-r="3" data-c="1"></div><div class="grid-cell" data-r="3" data-c="2"></div><div class="grid-cell" data-r="3" data-c="3"></div><div class="grid-cell" data-r="3" data-c="4"></div><div class="grid-cell" data-r="3" data-c="5"></div><div class="grid-cell" data-r="3" data-c="6"></div><div class="grid-cell" data-r="4" data-c="1"></div><div class="grid-cell" data-r="4" data-c="2"></div><div class="grid-cell" data-r="4" data-c="3"></div><div class="grid-cell" data-r="4" data-c="4"></div><div class="grid-cell" data-r="4" data-c="5"></div><div class="grid-cell" data-r="4" data-c="6"></div><div class="grid-cell" data-r="5" data-c="1"></div><div class="grid-cell" data-r="5" data-c="2"></div><div class="grid-cell" data-r="5" data-c="3"></div><div class="grid-cell" data-r="5" data-c="4"></div><div class="grid-cell" data-r="5" data-c="5"></div><div class="grid-cell" data-r="5" data-c="6"></div><div class="grid-cell" data-r="6" data-c="1"></div><div class="grid-cell" data-r="6" data-c="2"></div><div class="grid-cell" data-r="6" data-c="3"></div><div class="grid-cell" data-r="6" data-c="4"></div><div class="grid-cell" data-r="6" data-c="5"></div><div class="grid-cell" data-r="6" data-c="6"></div></div>
+                </div>
+            </div>
+
+            <div class="tool-group">
+                <button class="tool-btn" onclick="document.getElementById('imageFilePicker').click()">🖼️ Ảnh từ iPad</button>
+                <button class="tool-btn" onclick="openImageModal()">🔗 Ảnh URL</button>
+            </div>
+
+            <div class="tool-group">
+                <button class="tool-btn" onclick="insertCodeBlock()">&lt;/&gt; Khối Code</button>
+                <button class="tool-btn" onclick="runCmd('insertHorizontalRule')">― Đường kẻ ngang</button>
+                <button class="tool-btn" onclick="insertCurrentDateTime()">🕒 Ngày &amp; Giờ (F5)</button>
+            </div>
+
+            <div class="tool-group">
+                <span style="font-size:11px;color:var(--text-muted);margin-right:4px">Ký hiệu:</span>
+                <button class="tool-btn" onclick="insertTextAtCursor('©')">©</button>
+                <button class="tool-btn" onclick="insertTextAtCursor('®')">®</button>
+                <button class="tool-btn" onclick="insertTextAtCursor('™')">™</button>
+                <button class="tool-btn" onclick="insertTextAtCursor('✓')">✓</button>
+                <button class="tool-btn" onclick="insertTextAtCursor('→')">→</button>
+                <button class="tool-btn" onclick="insertTextAtCursor('⌘')">⌘</button>
+            </div>
+        </div>
+
+        <!-- TAB 3: LAYOUT & THEME -->
+        <div id="panel-layout" class="ribbon-panel">
+            <div class="tool-group">
+                <button class="tool-btn" onclick="setTheme('light')">☀️ Fluent Studio Light</button>
+                <button class="tool-btn" onclick="setTheme('dark')">🌌 Midnight Cyber Dark</button>
+                <button class="tool-btn" onclick="togglePaperStyle()">📄 Đổi màu giấy A4 (Sáng/Tối)</button>
+            </div>
+            <div class="tool-group">
+                <button class="tool-btn" onclick="toggleRgbUnderglow()">🌈 Bật/Tắt LED RGB bàn phím</button>
+                <button class="tool-btn" onclick="window.print()">🖨️ In / Xuất PDF (Ctrl+P)</button>
+            </div>
+        </div>
+
+        <!-- TAB 4: SHORTCUTS -->
+        <div id="panel-shortcuts" class="ribbon-panel active">
+            <div style="display:flex;align-items:center;gap:12px;font-size:11.5px;color:var(--text-secondary)">
+                <span><code>Ctrl + S</code> Lưu file .JSON</span>
+                <span><code>Ctrl + B / I / U</code> Đậm / Nghiêng / Gạch chân</span>
+                <span><code>Ctrl + Z / Y</code> Hoàn tác / Làm lại</span>
+                <span><code>Tab / Shift+Tab</code> Thụt lề</span>
+                <span><code>Home / End</code> Đầu / Cuối dòng</span>
+                <span><code>F5</code> Ngày giờ</span>
+                <span><code>F7</code> Thống kê từ</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         3. WORKSPACE, RULER & A4 DOCUMENT PAGE
+         ===================================================================== -->
+    <main id="workspaceArea" class="workspace-area">
+        <div id="paperScaler" class="paper-scaler">
+            <!-- Ruler -->
+            <div class="doc-ruler">
+                <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16 cm</span>
+            </div>
+
+            <!-- Editable A4 Page -->
+            <div id="a4Editor" class="a4-document" contenteditable="true" spellcheck="true"><br></div>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         4. 3D FULL-SIZE 104-KEY MECHANICAL KEYBOARD
+         ===================================================================== -->
+    <section id="keyboardDock" class="keyboard-dock" aria-label="Bàn phím cơ PC Full-Size 104 phím">
+        <div class="kb-container">
+            <div class="kb-topbar">
+                <div style="display:flex;align-items:center;gap:10px">
+                    <span style="font-weight:700;letter-spacing:0.03em">⌨️ PC FULL-SIZE 104-KEY MECHANICAL STUDIO</span>
+                    <span id="stickyBadge" style="font-family:var(--font-mono);font-size:10px;padding:2px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:600">
+                        Sticky: None
+                    </span>
+                </div>
+
+                <div class="kb-leds">
+                    <div class="led-unit"><span id="ledNum" class="led-bulb on"></span>NUM</div>
+                    <div class="led-unit"><span id="ledCaps" class="led-bulb"></span>CAPS</div>
+                    <div class="led-unit"><span id="ledScrl" class="led-bulb"></span>SCRL</div>
+                </div>
+
+                <button class="ui-btn" style="padding:3px 9px;font-size:10.5px" onclick="toggleKeyboardDock()">
+                    Thu gọn bàn phím ▾
+                </button>
+            </div>
+
+            <div class="kb-blocks-grid">
+                <!-- BLOCK 1: MAIN KEYBOARD BLOCK -->
+                <div class="kb-block">
+                    <!-- Row 0: Esc, F1-F4, F5-F8, F9-F12 -->
+                    <div class="kb-row" style="grid-template-columns: 1.2fr 0.35fr repeat(4, 1fr) 0.3fr repeat(4, 1fr) 0.3fr repeat(4, 1fr);">
+                        <button class="keycap esc" data-code="Escape" onclick="handleVirtualAction('Escape', 'Escape')">Esc</button>
+                        <div></div>
+                        <button class="keycap mod" data-code="F1" onclick="handleVirtualAction('F1', 'F1')">F1</button>
+                        <button class="keycap mod" data-code="F2" onclick="handleVirtualAction('F2', 'F2')">F2</button>
+                        <button class="keycap mod" data-code="F3" onclick="handleVirtualAction('F3', 'F3')">F3</button>
+                        <button class="keycap mod" data-code="F4" onclick="handleVirtualAction('F4', 'F4')">F4</button>
+                        <div></div>
+                        <button class="keycap mod" data-code="F5" onclick="handleVirtualAction('F5', 'F5')">F5</button>
+                        <button class="keycap mod" data-code="F6" onclick="handleVirtualAction('F6', 'F6')">F6</button>
+                        <button class="keycap mod" data-code="F7" onclick="handleVirtualAction('F7', 'F7')">F7</button>
+                        <button class="keycap mod" data-code="F8" onclick="handleVirtualAction('F8', 'F8')">F8</button>
+                        <div></div>
+                        <button class="keycap mod" data-code="F9" onclick="handleVirtualAction('F9', 'F9')">F9</button>
+                        <button class="keycap mod" data-code="F10" onclick="handleVirtualAction('F10', 'F10')">F10</button>
+                        <button class="keycap mod" data-code="F11" onclick="handleVirtualAction('F11', 'F11')">F11</button>
+                        <button class="keycap mod" data-code="F12" onclick="handleVirtualAction('F12', 'F12')">F12</button>
+                    </div>
+
+                    <!-- Row 1: ` 1 2 3 4 5 6 7 8 9 0 - = Backspace -->
+                    <div class="kb-row" style="grid-template-columns: repeat(13, 1fr) 2.1fr;">
+                        <button class="keycap" data-code="Backquote" onclick="handleVirtualChar('`', '~', 'Backquote')"><span class="sub">~</span>`</button>
+                        <button class="keycap" data-code="Digit1" onclick="handleVirtualChar('1', '!', 'Digit1')"><span class="sub">!</span>1</button>
+                        <button class="keycap" data-code="Digit2" onclick="handleVirtualChar('2', '@', 'Digit2')"><span class="sub">@</span>2</button>
+                        <button class="keycap" data-code="Digit3" onclick="handleVirtualChar('3', '#', 'Digit3')"><span class="sub">#</span>3</button>
+                        <button class="keycap" data-code="Digit4" onclick="handleVirtualChar('4', '$', 'Digit4')"><span class="sub">$</span>4</button>
+                        <button class="keycap" data-code="Digit5" onclick="handleVirtualChar('5', '%', 'Digit5')"><span class="sub">%</span>5</button>
+                        <button class="keycap" data-code="Digit6" onclick="handleVirtualChar('6', '^', 'Digit6')"><span class="sub">^</span>6</button>
+                        <button class="keycap" data-code="Digit7" onclick="handleVirtualChar('7', '&amp;', 'Digit7')"><span class="sub">&amp;</span>7</button>
+                        <button class="keycap" data-code="Digit8" onclick="handleVirtualChar('8', '*', 'Digit8')"><span class="sub">*</span>8</button>
+                        <button class="keycap" data-code="Digit9" onclick="handleVirtualChar('9', '(', 'Digit9')"><span class="sub">(</span>9</button>
+                        <button class="keycap" data-code="Digit0" onclick="handleVirtualChar('0', ')', 'Digit0')"><span class="sub">)</span>0</button>
+                        <button class="keycap" data-code="Minus" onclick="handleVirtualChar('-', '_', 'Minus')"><span class="sub">_</span>-</button>
+                        <button class="keycap" data-code="Equal" onclick="handleVirtualChar('=', '+', 'Equal')"><span class="sub">+</span>=</button>
+                        <button class="keycap mod pressed" data-code="Backspace" onclick="handleVirtualAction('Backspace', 'Backspace')">Backspace ⌫</button>
+                    </div>
+
+                    <!-- Row 2: Tab Q W E R T Y U I O P [ ] \ -->
+                    <div class="kb-row" style="grid-template-columns: 1.55fr repeat(12, 1fr) 1.55fr;">
+                        <button class="keycap mod" data-code="Tab" onclick="handleVirtualAction('Tab', 'Tab')">Tab ⇥</button>
+                        <button class="keycap" data-code="KeyQ" onclick="handleVirtualLetter('q', 'KeyQ')">Q</button>
+                        <button class="keycap" data-code="KeyW" onclick="handleVirtualLetter('w', 'KeyW')">W</button>
+                        <button class="keycap" data-code="KeyE" onclick="handleVirtualLetter('e', 'KeyE')">E</button>
+                        <button class="keycap" data-code="KeyR" onclick="handleVirtualLetter('r', 'KeyR')">R</button>
+                        <button class="keycap" data-code="KeyT" onclick="handleVirtualLetter('t', 'KeyT')">T</button>
+                        <button class="keycap" data-code="KeyY" onclick="handleVirtualLetter('y', 'KeyY')">Y</button>
+                        <button class="keycap" data-code="KeyU" onclick="handleVirtualLetter('u', 'KeyU')">U</button>
+                        <button class="keycap" data-code="KeyI" onclick="handleVirtualLetter('i', 'KeyI')">I</button>
+                        <button class="keycap" data-code="KeyO" onclick="handleVirtualLetter('o', 'KeyO')">O</button>
+                        <button class="keycap" data-code="KeyP" onclick="handleVirtualLetter('p', 'KeyP')">P</button>
+                        <button class="keycap" data-code="BracketLeft" onclick="handleVirtualChar('[', '{', 'BracketLeft')"><span class="sub">{</span>[</button>
+                        <button class="keycap" data-code="BracketRight" onclick="handleVirtualChar(']', '}', 'BracketRight')"><span class="sub">}</span>]</button>
+                        <button class="keycap" data-code="Backslash" onclick="handleVirtualChar('\\', '|', 'Backslash')"><span class="sub">|</span>\</button>
+                    </div>
+
+                    <!-- Row 3: CapsLock A S D F G H J K L ; ' Enter -->
+                    <div class="kb-row" style="grid-template-columns: 1.85fr repeat(11, 1fr) 2.25fr;">
+                        <button id="vkey-CapsLock" class="keycap mod" data-code="CapsLock" onclick="toggleSticky('CapsLock')">CapsLock</button>
+                        <button class="keycap" data-code="KeyA" onclick="handleVirtualLetter('a', 'KeyA')">A</button>
+                        <button class="keycap" data-code="KeyS" onclick="handleVirtualLetter('s', 'KeyS')">S</button>
+                        <button class="keycap" data-code="KeyD" onclick="handleVirtualLetter('d', 'KeyD')">D</button>
+                        <button class="keycap" data-code="KeyF" onclick="handleVirtualLetter('f', 'KeyF')">F</button>
+                        <button class="keycap" data-code="KeyG" onclick="handleVirtualLetter('g', 'KeyG')">G</button>
+                        <button class="keycap" data-code="KeyH" onclick="handleVirtualLetter('h', 'KeyH')">H</button>
+                        <button class="keycap" data-code="KeyJ" onclick="handleVirtualLetter('j', 'KeyJ')">J</button>
+                        <button class="keycap" data-code="KeyK" onclick="handleVirtualLetter('k', 'KeyK')">K</button>
+                        <button class="keycap" data-code="KeyL" onclick="handleVirtualLetter('l', 'KeyL')">L</button>
+                        <button class="keycap" data-code="Semicolon" onclick="handleVirtualChar(';', ':', 'Semicolon')"><span class="sub">:</span>;</button>
+                        <button class="keycap" data-code="Quote" onclick="handleVirtualChar('\'', '&quot;', 'Quote')"><span class="sub">"</span>'</button>
+                        <button class="keycap accent" data-code="Enter" onclick="handleVirtualAction('Enter', 'Enter')">Enter ↵</button>
+                    </div>
+
+                    <!-- Row 4: ShiftLeft Z X C V B N M , . / ShiftRight -->
+                    <div class="kb-row" style="grid-template-columns: 2.35fr repeat(10, 1fr) 2.75fr;">
+                        <button id="vkey-ShiftLeft" class="keycap mod" data-code="ShiftLeft" onclick="toggleSticky('Shift')">Shift ⇧</button>
+                        <button class="keycap" data-code="KeyZ" onclick="handleVirtualLetter('z', 'KeyZ')">Z</button>
+                        <button class="keycap" data-code="KeyX" onclick="handleVirtualLetter('x', 'KeyX')">X</button>
+                        <button class="keycap" data-code="KeyC" onclick="handleVirtualLetter('c', 'KeyC')">C</button>
+                        <button class="keycap" data-code="KeyV" onclick="handleVirtualLetter('v', 'KeyV')">V</button>
+                        <button class="keycap" data-code="KeyB" onclick="handleVirtualLetter('b', 'KeyB')">B</button>
+                        <button class="keycap" data-code="KeyN" onclick="handleVirtualLetter('n', 'KeyN')">N</button>
+                        <button class="keycap" data-code="KeyM" onclick="handleVirtualLetter('m', 'KeyM')">M</button>
+                        <button class="keycap" data-code="Comma" onclick="handleVirtualChar(',', '&lt;', 'Comma')"><span class="sub">&lt;</span>,</button>
+                        <button class="keycap" data-code="Period" onclick="handleVirtualChar('.', '&gt;', 'Period')"><span class="sub">&gt;</span>.</button>
+                        <button class="keycap" data-code="Slash" onclick="handleVirtualChar('/', '?', 'Slash')"><span class="sub">?</span>/</button>
+                        <button id="vkey-ShiftRight" class="keycap mod" data-code="ShiftRight" onclick="toggleSticky('Shift')">Shift ⇧</button>
+                    </div>
+
+                    <!-- Row 5: Ctrl Win Alt Space Alt Fn Menu Ctrl -->
+                    <div class="kb-row" style="grid-template-columns: 1.35fr 1.2fr 1.2fr 6.4fr 1.2fr 1.1fr 1.15fr 1.4fr;">
+                        <button id="vkey-ControlLeft" class="keycap mod" data-code="ControlLeft" onclick="toggleSticky('Control')">Ctrl</button>
+                        <button id="vkey-MetaLeft" class="keycap mod" data-code="MetaLeft" onclick="toggleSticky('Win')">Win ⊞</button>
+                        <button id="vkey-AltLeft" class="keycap mod" data-code="AltLeft" onclick="toggleSticky('Alt')">Alt</button>
+                        <button class="keycap" data-code="Space" onclick="handleVirtualChar(' ', ' ', 'Space')">Space</button>
+                        <button id="vkey-AltRight" class="keycap mod" data-code="AltRight" onclick="toggleSticky('Alt')">Alt</button>
+                        <button class="keycap mod" data-code="Fn" onclick="showToast('Phím Fn: Dùng kết hợp dãy phím F1–F12')">Fn</button>
+                        <button class="keycap mod" data-code="ContextMenu" onclick="openJsonInspector()" title="Menu ngữ cảnh / JSON">☰</button>
+                        <button id="vkey-ControlRight" class="keycap mod" data-code="ControlRight" onclick="toggleSticky('Control')">Ctrl</button>
+                    </div>
+                </div>
+
+                <!-- BLOCK 2: NAVIGATION BLOCK -->
+                <div class="kb-block">
+                    <div class="kb-row" style="grid-template-columns: repeat(3, 1fr);">
+                        <button class="keycap mod" data-code="PrintScreen" onclick="handleVirtualAction('PrintScreen', 'PrintScreen')">PrtSc</button>
+                        <button id="vkey-ScrollLock" class="keycap mod" data-code="ScrollLock" onclick="toggleSticky('ScrollLock')">ScrLk</button>
+                        <button class="keycap mod" data-code="Pause" onclick="handleVirtualAction('Pause', 'Pause')">Pause</button>
+                    </div>
+                    <div class="kb-row" style="grid-template-columns: repeat(3, 1fr);">
+                        <button class="keycap mod" data-code="Insert" onclick="handleVirtualAction('Insert', 'Insert')">Ins</button>
+                        <button class="keycap mod" data-code="Home" onclick="handleVirtualAction('Home', 'Home')">Home</button>
+                        <button class="keycap mod" data-code="PageUp" onclick="handleVirtualAction('PageUp', 'PageUp')">PgUp</button>
+                    </div>
+                    <div class="kb-row" style="grid-template-columns: repeat(3, 1fr);">
+                        <button class="keycap mod" data-code="Delete" onclick="handleVirtualAction('Delete', 'Delete')" style="color:#f43f5e">Del</button>
+                        <button class="keycap mod" data-code="End" onclick="handleVirtualAction('End', 'End')">End</button>
+                        <button class="keycap mod" data-code="PageDown" onclick="handleVirtualAction('PageDown', 'PageDown')">PgDn</button>
+                    </div>
+                    <div style="height:32px"></div>
+                    <div class="kb-row" style="grid-template-columns: repeat(3, 1fr);">
+                        <div></div>
+                        <button class="keycap mod" data-code="ArrowUp" onclick="handleVirtualAction('ArrowUp', 'ArrowUp')">↑</button>
+                        <div></div>
+                    </div>
+                    <div class="kb-row" style="grid-template-columns: repeat(3, 1fr);">
+                        <button class="keycap mod" data-code="ArrowLeft" onclick="handleVirtualAction('ArrowLeft', 'ArrowLeft')">←</button>
+                        <button class="keycap mod" data-code="ArrowDown" onclick="handleVirtualAction('ArrowDown', 'ArrowDown')">↓</button>
+                        <button class="keycap mod" data-code="ArrowRight" onclick="handleVirtualAction('ArrowRight', 'ArrowRight')">→</button>
+                    </div>
+                </div>
+
+                <!-- BLOCK 3: NUMPAD BLOCK -->
+                <div class="kb-block">
+                    <div style="height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:var(--accent-soft);border:1px solid var(--glass-border);font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--accent)">
+                        NUMPAD 104-KEY
+                    </div>
+                    <div class="kb-row" style="grid-template-columns: repeat(4, 1fr);">
+                        <button id="vkey-NumLock" class="keycap mod sticky-active" data-code="NumLock" onclick="toggleSticky('NumLock')">Num</button>
+                        <button class="keycap mod" data-code="NumpadDivide" onclick="handleVirtualChar('/', '/', 'NumpadDivide')">/</button>
+                        <button class="keycap mod" data-code="NumpadMultiply" onclick="handleVirtualChar('*', '*', 'NumpadMultiply')">*</button>
+                        <button class="keycap mod" data-code="NumpadSubtract" onclick="handleVirtualChar('-', '-', 'NumpadSubtract')">-</button>
+                    </div>
+                    <div class="kb-row" style="grid-template-columns: 3fr 1fr;">
+                        <div style="display:flex;flex-direction:column;gap:5px">
+                            <div class="kb-row" style="grid-template-columns: repeat(3, 1fr);">
+                                <button class="keycap" data-code="Numpad7" onclick="handleNumpad('7', 'Home', 'Numpad7')">7</button>
+                                <button class="keycap" data-code="Numpad8" onclick="handleNumpad('8', 'ArrowUp', 'Numpad8')">8</button>
+                                <button class="keycap" data-code="Numpad9" onclick="handleNumpad('9', 'PageUp', 'Numpad9')">9</button>
+                            </div>
+                            <div class="kb-row" style="grid-template-columns: repeat(3, 1fr);">
+                                <button class="keycap" data-code="Numpad4" onclick="handleNumpad('4', 'ArrowLeft', 'Numpad4')">4</button>
+                                <button class="keycap" data-code="Numpad5" onclick="handleNumpad('5', '', 'Numpad5')">5</button>
+                                <button class="keycap" data-code="Numpad6" onclick="handleNumpad('6', 'ArrowRight', 'Numpad6')">6</button>
+                            </div>
+                        </div>
+                        <button class="keycap mod" style="height:100%" data-code="NumpadAdd" onclick="handleVirtualChar('+', '+', 'NumpadAdd')">+</button>
+                    </div>
+                    <div class="kb-row" style="grid-template-columns: 3fr 1fr;">
+                        <div style="display:flex;flex-direction:column;gap:5px">
+                            <div class="kb-row" style="grid-template-columns: repeat(3, 1fr);">
+                                <button class="keycap" data-code="Numpad1" onclick="handleNumpad('1', 'End', 'Numpad1')">1</button>
+                                <button class="keycap" data-code="Numpad2" onclick="handleNumpad('2', 'ArrowDown', 'Numpad2')">2</button>
+                                <button class="keycap" data-code="Numpad3" onclick="handleNumpad('3', 'PageDown', 'Numpad3')">3</button>
+                            </div>
+                            <div class="kb-row" style="grid-template-columns: 2fr 1fr;">
+                                <button class="keycap" data-code="Numpad0" onclick="handleNumpad('0', 'Insert', 'Numpad0')">0</button>
+                                <button class="keycap" data-code="NumpadDecimal" onclick="handleNumpad('.', 'Delete', 'NumpadDecimal')">.</button>
+                            </div>
+                        </div>
+                        <button class="keycap accent" style="height:100%" data-code="NumpadEnter" onclick="handleVirtualAction('Enter', 'NumpadEnter')">Enter</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. STATUS BAR (WORD/CHAR STATS, READING TIME & ZOOM 75%-150%)
+         ===================================================================== -->
+    <footer class="status-bar">
+        <div class="status-left">
+            <span>Trang 1 / 1</span>
+            <span id="docStatsText" style="font-weight:600;color:var(--text-primary)">0 từ • 0 ký tự • 1 dòng</span>
+            <span id="readingTimeText" class="hide-sm">⏱️ ~1 phút đọc</span>
+        </div>
+
+        <div class="status-right">
+            <span class="hide-sm" style="color:var(--accent);font-weight:600">JSON Ready</span>
+            <div class="zoom-controls">
+                <button class="tool-btn" style="height:22px;min-width:22px;padding:0" onclick="changeZoom(-10)" title="Thu nhỏ">−</button>
+                <input id="zoomRange" class="zoom-slider" type="range" min="75" max="150" value="100" oninput="setZoom(this.value)">
+                <button class="tool-btn" style="height:22px;min-width:22px;padding:0" onclick="changeZoom(10)" title="Phóng to">+</button>
+                <span id="zoomLabel" style="font-family:var(--font-mono);font-weight:700;width:38px;text-align:right">100%</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         6. DRAG & DROP OVERLAY + MODALS + TOAST STACK
+         ===================================================================== -->
+    <div id="dropOverlay" class="drop-overlay">
+        <div class="drop-card">
+            <div style="font-size:42px;margin-bottom:10px">📂</div>
+            <div style="font-size:18px;font-weight:800;color:var(--accent);margin-bottom:6px">Thả tệp .JSON vào đây để mở tài liệu</div>
+            <div style="font-size:13px;color:var(--text-secondary)">Tự động khôi phục nội dung, tiêu đề, giao diện và thống kê</div>
+        </div>
+    </div>
+
+    <!-- Modal: JSON Inspector -->
+    <div id="jsonInspectorModal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-header">
+                <span style="color:var(--accent)">{ } JSON Inspector — Cấu trúc dữ liệu tài liệu</span>
+                <button class="tool-btn" onclick="closeModal('jsonInspectorModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <pre id="jsonCodeOutput" class="json-code-view"></pre>
+            </div>
+            <div class="modal-footer">
+                <span style="font-size:11px;color:var(--text-muted)">Chuẩn cấu trúc Word Online iPad JSON v2.5</span>
+                <div style="display:flex;gap:8px">
+                    <button class="ui-btn" onclick="copyJsonCode()">📋 Copy JSON</button>
+                    <button class="ui-btn ui-btn-primary" onclick="downloadJsonFile()">⬇️ Tải xuống .JSON</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Insert Image URL -->
+    <div id="imageUrlModal" class="modal-backdrop">
+        <div class="modal-card" style="max-width:440px">
+            <div class="modal-header">
+                <span>🔗 Chèn hình ảnh từ đường dẫn (URL)</span>
+                <button class="tool-btn" onclick="closeModal('imageUrlModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <input id="imageUrlField" type="url" placeholder="https://example.com/photo.jpg" style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--glass-border);background:var(--paper-bg);color:var(--text-primary);font-size:13px;outline:none">
+            </div>
+            <div class="modal-footer" style="justify-content:flex-end">
+                <button class="ui-btn" onclick="closeModal('imageUrlModal')">Hủy</button>
+                <button class="ui-btn ui-btn-accent" onclick="confirmInsertImageUrl()">Chèn ảnh</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: F7 Word Count Details -->
+    <div id="statsModal" class="modal-backdrop">
+        <div class="modal-card" style="max-width:420px">
+            <div class="modal-header">
+                <span style="color:var(--accent)">📊 Thống kê chi tiết tài liệu (F7)</span>
+                <button class="tool-btn" onclick="closeModal('statsModal')">✕</button>
+            </div>
+            <div class="modal-body" style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+                <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--glass-border)"><span>Tổng số từ:</span><b id="modalWords">0</b></div>
+                <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--glass-border)"><span>Số ký tự (kèm dấu cách):</span><b id="modalChars">0</b></div>
+                <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--glass-border)"><span>Số ký tự (không dấu cách):</span><b id="modalCharsNoSpace">0</b></div>
+                <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--glass-border)"><span>Số dòng:</span><b id="modalLines">1</b></div>
+                <div style="display:flex;justify-content:space-between"><span>Thời gian đọc ước tính:</span><b id="modalReadTime">~1 phút</b></div>
+            </div>
+            <div class="modal-footer" style="justify-content:flex-end">
+                <button class="ui-btn ui-btn-accent" onclick="closeModal('statsModal')">Đóng (Esc)</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastStack" class="toast-stack"></div>
+
+    <script>
+        /* =====================================================================
+           CORE APPLICATION STATE & DOM REFERENCES
+           ===================================================================== */
+        const editor = document.getElementById('a4Editor');
+        const docTitleInput = document.getElementById('docTitleInput');
+        const autoSaveText = document.getElementById('autoSaveText');
+        const hudKeyLabel = document.getElementById('hudKeyLabel');
+        const hudCodeLabel = document.getElementById('hudCodeLabel');
+        const paperScaler = document.getElementById('paperScaler');
+
+        let createdAtISO = new Date().toISOString();
+        let currentZoom = 100;
+
+        const stickyModifiers = {
+            Control: false,
+            Shift: false,
+            Alt: false,
+            Win: false,
+            CapsLock: false,
+            NumLock: true,
+            ScrollLock: false
+        };
+
+        /* =====================================================================
+           MECHANICAL SWITCH SOUND SYNTHESIZER (WEB AUDIO API)
+           ===================================================================== */
+        let audioCtx = null;
+        function playSwitchSound() {
+            const mode = document.getElementById('switchSoundSelect').value;
+            if (mode === 'silent') return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                if (mode === 'blue') {
+                    // Crisp Clicky Blue Switch
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(780 + Math.random() * 140, now);
+                    osc.frequency.exponentialRampToValueAtTime(140, now + 0.03);
+                    gain.gain.setValueAtTime(0.085, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+                } else {
+                    // Deep Tactile Brown Switch
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(340 + Math.random() * 60, now);
+                    osc.frequency.exponentialRampToValueAtTime(85, now + 0.038);
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+                }
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.042);
+            } catch (e) {}
+        }
+
+        /* =====================================================================
+           THEME & APPEARANCE CONTROLS
+           ===================================================================== */
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+            if (theme === 'dark') {
+                icon.textContent = '☀️';
+                label.textContent = 'Fluent Light';
+                showToast('Đã chuyển sang Midnight Cyber Studio (Dark Mode)');
+            } else {
+                icon.textContent = '🌙';
+                label.textContent = 'Cyber Dark';
+                showToast('Đã chuyển sang Fluent Studio Light');
+            }
+            scheduleAutoSave();
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            setTheme(current === 'dark' ? 'light' : 'dark');
+        }
+
+        function togglePaperStyle() {
+            const cur = document.documentElement.getAttribute('data-paper');
+            const next = cur === 'light' ? 'auto' : 'light';
+            document.documentElement.setAttribute('data-paper', next);
+            showToast(next === 'light' ? 'Trang giấy A4: Trắng tinh khôi' : 'Trang giấy A4: Tự động theo giao diện');
+        }
+
+        function toggleRgbUnderglow() {
+            const cur = document.documentElement.getAttribute('data-rgb');
+            const next = cur === 'on' ? 'off' : 'on';
+            document.documentElement.setAttribute('data-rgb', next);
+            showToast(next === 'on' ? 'Đã bật dải đèn LED RGB Underglow' : 'Đã tắt đèn LED RGB');
+        }
+
+        function toggleKeyboardDock() {
+            document.getElementById('keyboardDock').classList.toggle('collapsed');
+        }
+
+        /* =====================================================================
+           TOASTS & MODALS
+           ===================================================================== */
+        function showToast(message) {
+            const stack = document.getElementById('toastStack');
+            const item = document.createElement('div');
+            item.className = 'toast-pill';
+            item.innerHTML = `<span style="color:#38bdf8">✦</span><span>${message}</span>`;
+            stack.appendChild(item);
+            setTimeout(() => {
+                item.style.opacity = '0';
+                item.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => item.remove(), 250);
+            }, 2400);
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+            editor.focus();
+        }
+
+        function closeAllModals() {
+            ['jsonInspectorModal', 'imageUrlModal', 'statsModal'].forEach(id => {
+                document.getElementById(id).classList.remove('open');
+            });
+            document.getElementById('tableGridPopover').classList.remove('open');
+        }
+
+        /* =====================================================================
+           RIBBON TABS, COMMANDS & TABLE GRID PICKER
+           ===================================================================== */
+        function switchTab(tabName) {
+            document.querySelectorAll('.ribbon-tab').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+            document.querySelectorAll('.ribbon-panel').forEach(panel => {
+                panel.classList.toggle('active', panel.id === `panel-${tabName}`);
+            });
+        }
+
+        function runCmd(command, value = null) {
+            editor.focus();
+            document.execCommand(command, false, value);
+            syncToolbarStates();
+            updateStats();
+            scheduleAutoSave();
+        }
+
+        function syncToolbarStates() {
+            ['bold', 'italic', 'underline', 'strikeThrough'].forEach(cmd => {
+                const btn = document.getElementById(`cmd-${cmd}`);
+                if (btn) btn.classList.toggle('active', document.queryCommandState(cmd));
+            });
+        }
+
+        // Build 6x6 Interactive Table Picker
+        (function initTableGridPicker() {
+            const container = document.getElementById('tableGridCells');
+            const label = document.getElementById('tableGridLabel');
+            for (let r = 1; r <= 6; r++) {
+                for (let c = 1; c <= 6; c++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'grid-cell';
+                    cell.dataset.r = r;
+                    cell.dataset.c = c;
+                    cell.addEventListener('mouseenter', () => {
+                        label.textContent = `Bảng ${r} × ${c}`;
+                        document.querySelectorAll('.grid-cell').forEach(el => {
+                            el.classList.toggle('hovered', Number(el.dataset.r) <= r && Number(el.dataset.c) <= c);
+                        });
+                    });
+                    cell.addEventListener('click', () => {
+                        insertCustomTable(r, c);
+                        document.getElementById('tableGridPopover').classList.remove('open');
+                    });
+                    container.appendChild(cell);
+                }
+            }
+        })();
+
+        function toggleTablePicker() {
+            document.getElementById('tableGridPopover').classList.toggle('open');
+        }
+
+        function insertCustomTable(rows, cols) {
+            editor.focus();
+            let html = '<table><thead><tr>';
+            for (let c = 1; c <= cols; c++) html += `<th>Cột ${c}</th>`;
+            html += '</tr></thead><tbody>';
+            for (let r = 2; r <= rows; r++) {
+                html += '<tr>';
+                for (let c = 1; c <= cols; c++) html += `<td>Ô ${r}.${c}</td>`;
+                html += '</tr>';
+            }
+            html += '</tbody></table><p><br></p>';
+            document.execCommand('insertHTML', false, html);
+            showToast(`Đã chèn bảng ${rows} × ${cols}`);
+        }
+
+        function insertCodeBlock() {
+            editor.focus();
+            document.execCommand('insertHTML', false, '<pre class="code-block">// Nhập đoạn mã tại đây...</pre><p><br></p>');
+            showToast('Đã chèn khối mã lập trình');
+        }
+
+        function insertCurrentDateTime() {
+            const now = new Date();
+            const formatted = `${now.toLocaleDateString('vi-VN')} ${now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`;
+            runCmd('insertText', formatted);
+            showToast('F5: Đã chèn ngày giờ hiện tại');
+        }
+
+        function insertTextAtCursor(txt) {
+            runCmd('insertText', txt);
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                editor.focus();
+                document.execCommand('insertImage', false, e.target.result);
+                showToast('Đã chèn ảnh từ thiết bị');
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function openImageModal() {
+            document.getElementById('imageUrlModal').classList.add('open');
+            document.getElementById('imageUrlField').focus();
+        }
+
+        function confirmInsertImageUrl() {
+            const url = document.getElementById('imageUrlField').value.trim();
+            if (url) {
+                closeModal('imageUrlModal');
+                editor.focus();
+                document.execCommand('insertImage', false, url);
+                document.getElementById('imageUrlField').value = '';
+                showToast('Đã chèn ảnh từ URL');
+            }
+        }
+
+        function createNewDoc() {
+            docTitleInput.value = 'Tai_Lieu_Moi_iPad';
+            createdAtISO = new Date().toISOString();
+            editor.innerHTML = '<p><br></p>';
+            editor.focus();
+            updateStats();
+            scheduleAutoSave();
+            showToast('Đã tạo tài liệu trắng mới');
+        }
+
+        /* =====================================================================
+           STATISTICS & ZOOM CONTROLS
+           ===================================================================== */
+        function computeStats() {
+            const text = editor.innerText || '';
+            const clean = text.trim();
+            const words = clean ? clean.split(/\s+/).length : 0;
+            const chars = text.replace(/\n/g, '').length;
+            const charsNoSpace = text.replace(/\s+/g, '').length;
+            const lines = clean ? clean.split(/\n+/).length : 1;
+            const readMinutes = Math.max(1, Math.ceil(words / 200));
+            return { words, chars, charsNoSpace, lines, readMinutes };
+        }
+
+        function updateStats() {
+            const s = computeStats();
+            document.getElementById('docStatsText').textContent = `${s.words} từ • ${s.chars} ký tự • ${s.lines} dòng`;
+            document.getElementById('readingTimeText').textContent = `⏱️ ~${s.readMinutes} phút đọc`;
+        }
+
+        function openStatsModal() {
+            const s = computeStats();
+            document.getElementById('modalWords').textContent = s.words;
+            document.getElementById('modalChars').textContent = s.chars;
+            document.getElementById('modalCharsNoSpace').textContent = s.charsNoSpace;
+            document.getElementById('modalLines').textContent = s.lines;
+            document.getElementById('modalReadTime').textContent = `~${s.readMinutes} phút đọc`;
+            document.getElementById('statsModal').classList.add('open');
+        }
+
+        function setZoom(val) {
+            currentZoom = Math.max(75, Math.min(150, Number(val)));
+            document.getElementById('zoomRange').value = currentZoom;
+            document.getElementById('zoomLabel').textContent = `${currentZoom}%`;
+            paperScaler.style.transform = `scale(${currentZoom / 100})`;
+        }
+
+        function changeZoom(delta) {
+            setZoom(currentZoom + delta);
+        }
+
+        /* =====================================================================
+           COMPREHENSIVE JSON STORAGE, INSPECTOR & DRAG-AND-DROP
+           ===================================================================== */
+        function buildJsonDocument() {
+            const stats = computeStats();
+            return {
+                appName: "Word Online for iPad — Full PC Keyboard Edition",
+                version: "3.0.0",
+                title: docTitleInput.value.trim() || "Tai_Lieu_Word_iPad",
+                createdAt: createdAtISO,
+                updatedAt: new Date().toISOString(),
+                theme: document.documentElement.getAttribute('data-theme') || 'light',
+                zoom: currentZoom,
+                stats: {
+                    words: stats.words,
+                    chars: stats.chars,
+                    charsNoSpace: stats.charsNoSpace,
+                    lines: stats.lines,
+                    estimatedReadMinutes: stats.readMinutes
+                },
+                contentHtml: editor.innerHTML,
+                plainText: editor.innerText
+            };
+        }
+
+        function downloadJsonFile() {
+            const payload = buildJsonDocument();
+            const jsonStr = JSON.stringify(payload, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const safeName = payload.title.replace(/[^a-zA-Z0-9_\-\u00C0-\u1EF9]/g, '_');
+            a.href = url;
+            a.download = `${safeName}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            autoSaveText.textContent = 'Exported .JSON';
+            showToast(`Đã lưu thành công tệp "${safeName}.json"`);
+        }
+
+        function applyJsonDocument(data) {
+            if (!data || typeof data !== 'object') {
+                showToast('Tệp JSON không hợp lệ!');
+                return;
+            }
+            if (data.title) docTitleInput.value = data.title;
+            if (typeof data.contentHtml === 'string') {
+                editor.innerHTML = data.contentHtml;
+            } else if (typeof data.plainText === 'string') {
+                editor.innerText = data.plainText;
+            }
+            if (data.createdAt) createdAtISO = data.createdAt;
+            if (data.theme === 'dark' || data.theme === 'light') {
+                setTheme(data.theme);
+            }
+            if (data.zoom) setZoom(data.zoom);
+
+            updateStats();
+            scheduleAutoSave();
+            showToast(`Đã mở tài liệu JSON: "${docTitleInput.value}"`);
+        }
+
+        function handleJsonUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    applyJsonDocument(JSON.parse(e.target.result));
+                } catch (err) {
+                    showToast('Lỗi cú pháp trong tệp JSON!');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function syntaxHighlightJson(jsonString) {
+            const escaped = jsonString.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return escaped.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, (match) => {
+                let cls = 'json-num';
+                if (/^"/.test(match)) {
+                    cls = /:$/.test(match) ? 'json-key' : 'json-str';
+                } else if (/true|false/.test(match)) {
+                    cls = 'json-bool';
+                }
+                return `<span class="${cls}">${match}</span>`;
+            });
+        }
+
+        function openJsonInspector() {
+            const raw = JSON.stringify(buildJsonDocument(), null, 2);
+            document.getElementById('jsonCodeOutput').innerHTML = syntaxHighlightJson(raw);
+            document.getElementById('jsonInspectorModal').classList.add('open');
+        }
+
+        function copyJsonCode() {
+            const raw = JSON.stringify(buildJsonDocument(), null, 2);
+            const ta = document.createElement('textarea');
+            ta.value = raw;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Đã sao chép mã JSON vào Clipboard');
+        }
+
+        // Global Drag & Drop .json support
+        const dropOverlay = document.getElementById('dropOverlay');
+        window.addEventListener('dragenter', (e) => {
+            if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
+                dropOverlay.classList.add('active');
+            }
+        });
+        dropOverlay.addEventListener('dragover', (e) => e.preventDefault());
+        dropOverlay.addEventListener('dragleave', (e) => {
+            if (e.target === dropOverlay) dropOverlay.classList.remove('active');
+        });
+        dropOverlay.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropOverlay.classList.remove('active');
+            const file = e.dataTransfer.files[0];
+            if (file && file.name.toLowerCase().endsWith('.json')) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    try {
+                        applyJsonDocument(JSON.parse(ev.target.result));
+                    } catch (err) {
+                        showToast('Tệp JSON bị lỗi định dạng!');
+                    }
+                };
+                reader.readAsText(file);
+            } else {
+                showToast('Vui lòng chọn tệp có đuôi .json');
+            }
+        });
+
+        /* =====================================================================
+           3D 104-KEY MECHANICAL KEYBOARD & HARDWARE SYNC ENGINE
+           ===================================================================== */
+        function updateLiveHud(keyText, codeText) {
+            hudKeyLabel.textContent = keyText;
+            hudCodeLabel.textContent = `event.code: ${codeText}`;
+            hudKeyLabel.classList.remove('bounce');
+            void hudKeyLabel.offsetWidth;
+            hudKeyLabel.classList.add('bounce');
+        }
+
+        function flashKeycap(code) {
+            if (!code) return;
+            const el = document.querySelector(`.keycap[data-code="${code}"]`);
+            if (el) {
+                el.classList.add('pressed');
+                setTimeout(() => el.classList.remove('pressed'), 140);
+            }
+        }
+
+        function toggleSticky(mod) {
+            playSwitchSound();
+            stickyModifiers[mod] = !stickyModifiers[mod];
+
+            const mapIds = {
+                Control: ['vkey-ControlLeft', 'vkey-ControlRight'],
+                Shift: ['vkey-ShiftLeft', 'vkey-ShiftRight'],
+                Alt: ['vkey-AltLeft', 'vkey-AltRight'],
+                Win: ['vkey-MetaLeft'],
+                CapsLock: ['vkey-CapsLock'],
+                NumLock: ['vkey-NumLock'],
+                ScrollLock: ['vkey-ScrollLock']
+            };
+            (mapIds[mod] || []).forEach(id => {
+                document.getElementById(id)?.classList.toggle('sticky-active', stickyModifiers[mod]);
+            });
+
+            if (mod === 'NumLock') document.getElementById('ledNum').classList.toggle('on', stickyModifiers.NumLock);
+            if (mod === 'CapsLock') document.getElementById('ledCaps').classList.toggle('on', stickyModifiers.CapsLock);
+            if (mod === 'ScrollLock') document.getElementById('ledScrl').classList.toggle('on', stickyModifiers.ScrollLock);
+
+            const activeMods = ['Control', 'Shift', 'Alt', 'Win'].filter(k => stickyModifiers[k]);
+            document.getElementById('stickyBadge').textContent = activeMods.length ? `Sticky: ${activeMods.join(' + ')}` : 'Sticky: None';
+            updateLiveHud(mod, mod);
+        }
+
+        function releaseTransientStickies() {
+            ['Control', 'Shift', 'Alt', 'Win'].forEach(mod => {
+                if (stickyModifiers[mod]) {
+                    stickyModifiers[mod] = false;
+                    const mapIds = {
+                        Control: ['vkey-ControlLeft', 'vkey-ControlRight'],
+                        Shift: ['vkey-ShiftLeft', 'vkey-ShiftRight'],
+                        Alt: ['vkey-AltLeft', 'vkey-AltRight'],
+                        Win: ['vkey-MetaLeft']
+                    };
+                    mapIds[mod].forEach(id => document.getElementById(id)?.classList.remove('sticky-active'));
+                }
+            });
+            document.getElementById('stickyBadge').textContent = 'Sticky: None';
+        }
+
+        function handleVirtualLetter(lower, code) {
+            playSwitchSound();
+            flashKeycap(code);
+            editor.focus();
+
+            if (stickyModifiers.Control || stickyModifiers.Win) {
+                updateLiveHud(`Ctrl+${lower.toUpperCase()}`, code);
+                executeShortcut(lower, stickyModifiers.Shift);
+                releaseTransientStickies();
+                return;
+            }
+
+            const isUpper = stickyModifiers.Shift !== stickyModifiers.CapsLock;
+            const ch = isUpper ? lower.toUpperCase() : lower;
+            document.execCommand('insertText', false, ch);
+            updateLiveHud(ch, code);
+            if (stickyModifiers.Shift) releaseTransientStickies();
+        }
+
+        function handleVirtualChar(normal, shifted, code) {
+            playSwitchSound();
+            flashKeycap(code);
+            editor.focus();
+
+            const out = stickyModifiers.Shift ? shifted : normal;
+            document.execCommand('insertText', false, out);
+            updateLiveHud(out === ' ' ? 'Space' : out, code);
+            if (stickyModifiers.Shift) releaseTransientStickies();
+        }
+
+        function handleNumpad(numChar, navFallback, code) {
+            playSwitchSound();
+            flashKeycap(code);
+            if (stickyModifiers.NumLock) {
+                editor.focus();
+                document.execCommand('insertText', false, numChar);
+                updateLiveHud(numChar, code);
+            } else if (navFallback) {
+                handleVirtualAction(navFallback, code);
+            }
+        }
+
+        function handleVirtualAction(action, code) {
+            playSwitchSound();
+            flashKeycap(code);
+            updateLiveHud(action, code);
+            editor.focus();
+
+            const workspace = document.getElementById('workspaceArea');
+            switch (action) {
+                case 'Escape':
+                    closeAllModals();
+                    window.getSelection().removeAllRanges();
+                    showToast('Esc: Đã thoát hộp thoại / bỏ vùng chọn');
+                    break;
+                case 'F1':
+                    switchTab('shortcuts');
+                    showToast('F1: Đã mở danh sách phím tắt PC');
+                    break;
+                case 'F5':
+                    insertCurrentDateTime();
+                    break;
+                case 'F7':
+                    openStatsModal();
+                    break;
+                case 'Tab':
+                    if (stickyModifiers.Shift) runCmd('outdent');
+                    else document.execCommand('insertHTML', false, '&nbsp;&nbsp;&nbsp;&nbsp;');
+                    break;
+                case 'Enter':
+                    document.execCommand('insertParagraph');
+                    break;
+                case 'Backspace':
+                    document.execCommand('delete');
+                    break;
+                case 'Delete':
+                    document.execCommand('forwardDelete');
+                    break;
+                case 'Home': {
+                    const sel = window.getSelection();
+                    if (sel.rangeCount) sel.modify(stickyModifiers.Shift ? 'extend' : 'move', 'backward', 'lineboundary');
+                    break;
+                }
+                case 'End': {
+                    const sel = window.getSelection();
+                    if (sel.rangeCount) sel.modify(stickyModifiers.Shift ? 'extend' : 'move', 'forward', 'lineboundary');
+                    break;
+                }
+                case 'PageUp':
+                    workspace.scrollBy({ top: -400, behavior: 'smooth' });
+                    break;
+                case 'PageDown':
+                    workspace.scrollBy({ top: 400, behavior: 'smooth' });
+                    break;
+                case 'ArrowLeft':
+                case 'ArrowRight':
+                case 'ArrowUp':
+                case 'ArrowDown': {
+                    const sel = window.getSelection();
+                    if (sel.rangeCount) {
+                        const map = {
+                            ArrowLeft: ['backward', 'character'],
+                            ArrowRight: ['forward', 'character'],
+                            ArrowUp: ['backward', 'line'],
+                            ArrowDown: ['forward', 'line']
+                        };
+                        sel.modify(stickyModifiers.Shift ? 'extend' : 'move', map[action][0], map[action][1]);
+                    }
+                    break;
+                }
+                case 'PrintScreen':
+                    openJsonInspector();
+                    break;
+                case 'Pause':
+                    downloadJsonFile();
+                    break;
+            }
+        }
+
+        function executeShortcut(keyLower, isShift) {
+            switch (keyLower) {
+                case 's': downloadJsonFile(); return true;
+                case 'b': runCmd('bold'); showToast('Ctrl+B: In đậm'); return true;
+                case 'i': runCmd('italic'); showToast('Ctrl+I: In nghiêng'); return true;
+                case 'u': runCmd('underline'); showToast('Ctrl+U: Gạch chân'); return true;
+                case 'z':
+                    if (isShift) { runCmd('redo'); showToast('Ctrl+Shift+Z: Làm lại'); }
+                    else { runCmd('undo'); showToast('Ctrl+Z: Hoàn tác'); }
+                    return true;
+                case 'y': runCmd('redo'); showToast('Ctrl+Y: Làm lại'); return true;
+                case 'a': runCmd('selectAll'); showToast('Ctrl+A: Chọn toàn bộ'); return true;
+                case 'l': runCmd('justifyLeft'); return true;
+                case 'e': runCmd('justifyCenter'); return true;
+                case 'r': runCmd('justifyRight'); return true;
+                case 'j': runCmd('justifyFull'); return true;
+                case 'p': window.print(); return true;
+                default: return false;
+            }
+        }
+
+        // Physical Keyboard Event Listener (Bluetooth / USB-C Keyboard on iPadOS)
+        document.addEventListener('keydown', (e) => {
+            playSwitchSound();
+            flashKeycap(e.code);
+            updateLiveHud(e.key === ' ' ? 'Space' : e.key, e.code || e.key);
+
+            if (e.getModifierState) {
+                document.getElementById('ledCaps').classList.toggle('on', e.getModifierState('CapsLock'));
+                document.getElementById('ledNum').classList.toggle('on', e.getModifierState('NumLock'));
+                document.getElementById('ledScrl').classList.toggle('on', e.getModifierState('ScrollLock'));
+            }
+
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeAllModals();
+                return;
+            }
+            if (e.key === 'F1') {
+                e.preventDefault();
+                switchTab('shortcuts');
+                return;
+            }
+            if (e.key === 'F5') {
+                e.preventDefault();
+                insertCurrentDateTime();
+                return;
+            }
+            if (e.key === 'F7') {
+                e.preventDefault();
+                openStatsModal();
+                return;
+            }
+            if (e.key === 'Tab' && document.activeElement === editor) {
+                e.preventDefault();
+                if (e.shiftKey) runCmd('outdent');
+                else document.execCommand('insertHTML', false, '&nbsp;&nbsp;&nbsp;&nbsp;');
+                return;
+            }
+
+            if (e.ctrlKey || e.metaKey || stickyModifiers.Control) {
+                const lower = e.key.toLowerCase();
+                if (['s', 'b', 'i', 'u', 'z', 'y', 'a', 'l', 'e', 'r', 'j', 'p'].includes(lower)) {
+                    e.preventDefault();
+                    executeShortcut(lower, e.shiftKey);
+                }
+            }
+        });
+
+        /* =====================================================================
+           AUTO-SAVE TO LOCALSTORAGE & INITIALIZATION
+           ===================================================================== */
+        let saveTimer = null;
+        function scheduleAutoSave() {
+            autoSaveText.textContent = 'Saving...';
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => {
+                try {
+                    localStorage.setItem('word_ipad_sonoma_json_v3', JSON.stringify(buildJsonDocument()));
+                    autoSaveText.textContent = 'Auto-saved';
+                } catch (err) {
+                    autoSaveText.textContent = 'Ready';
+                }
+            }, 450);
+        }
+
+        editor.addEventListener('input', () => {
+            updateStats();
+            syncToolbarStates();
+            scheduleAutoSave();
+        });
+        editor.addEventListener('keyup', syncToolbarStates);
+        editor.addEventListener('mouseup', syncToolbarStates);
+        docTitleInput.addEventListener('input', scheduleAutoSave);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                const cached = localStorage.getItem('word_ipad_sonoma_json_v3');
+                if (cached) {
+                    const parsed = JSON.parse(cached);
+                    if (parsed && parsed.contentHtml) {
+                        docTitleInput.value = parsed.title || 'Tai_Lieu_Word_iPad_Pro';
+                        editor.innerHTML = parsed.contentHtml;
+                        if (parsed.createdAt) createdAtISO = parsed.createdAt;
+                        if (parsed.theme === 'dark') setTheme('dark');
+                        if (parsed.zoom) setZoom(parsed.zoom);
+                    }
+                }
+            } catch (e) {}
+            updateStats();
+        });
+    </script>
+
+</body></html>
